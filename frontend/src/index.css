@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #e7eef6;
+  background: #07111f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: #07111f;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 74% -12%, rgba(32, 113, 155, 0.13), transparent 38rem),
+    #07111f;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(86, 224, 232, 0.8);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: #06121c;
+  background: #56e0e8;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #081321;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid #081321;
+  border-radius: 999px;
+  background: #23384d;
+}
+
+@layer components {
+  .panel-card {
+    @apply rounded-2xl border border-white/[0.07] bg-panel/90 shadow-panel;
+  }
+
+  .input-control {
+    @apply w-full rounded-xl border border-white/[0.09] bg-[#081522] px-3.5 py-2.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan/40 focus:ring-2 focus:ring-cyan/10;
+  }
+
+  .table-head {
+    @apply whitespace-nowrap px-4 py-3 text-left text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500;
+  }
+
+  .table-cell {
+    @apply px-4 py-3.5 text-sm text-slate-300;
+  }
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(137, 186, 218, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(137, 186, 218, 0.035) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(to bottom, black 2%, transparent 90%);
+}
+
+.hero-orb {
+  background: radial-gradient(circle, rgba(45, 193, 218, 0.17), rgba(24, 84, 134, 0.08) 37%, transparent 70%);
+  filter: blur(2px);
+}
+
+.drop-active {
+  border-color: rgba(86, 224, 232, 0.7) !important;
+  background: rgba(86, 224, 232, 0.06) !important;
+  box-shadow: 0 0 0 4px rgba(86, 224, 232, 0.06);
+}
+
+.progress-ring {
+  background: conic-gradient(#56e0e8 var(--progress), rgba(148, 163, 184, 0.1) 0);
+}
+
+.video-frame {
+  background:
+    radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.1), transparent 48%),
+    #030a12;
+}
+
+.chart-tooltip {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 12px;
+  background: rgba(8, 20, 33, 0.96);
+  padding: 10px 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+.chart-tooltip-label {
+  margin-bottom: 6px;
+  color: #8ea4b9;
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

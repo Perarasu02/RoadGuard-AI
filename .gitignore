@@ -1,0 +1,51 @@
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+secrets/
+secrets.*
+credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Frontend dependencies and builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Runtime data: local databases, uploads, and generated outputs
+instance/
+uploads/
+outputs/
+runs/
+*.sqlite
+*.sqlite3
+*.db
+*.tmp
+*.temp
+*.mp4
+*.avi
+*.m4v
+*.mkv
+*.mov
+*.webm
+*.mpg
+*.mpeg
+*.3gp
+*.wmv
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
