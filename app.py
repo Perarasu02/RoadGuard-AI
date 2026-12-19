@@ -115,6 +115,10 @@ def create_app(test_config=None):
             )
         return limit, offset, None
 
+    @app.get("/api/health")
+    def health():
+        return jsonify(status="ok")
+
     @app.errorhandler(HTTPException)
     def handle_http_error(error):
         return jsonify(error=error.description), error.code

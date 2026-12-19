@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Check, CircleAlert, LoaderCircle } from 'lucide-react'
-import { getHistoryPage } from '../lib/api.js'
+import { getApiHealth } from '../lib/api.js'
 
 export default function BackendStatus() {
   const [status, setStatus] = useState('checking')
@@ -9,8 +9,8 @@ export default function BackendStatus() {
     let active = true
     const check = async () => {
       try {
-        await getHistoryPage(1, 0)
-        if (active) setStatus('connected')
+        const health = await getApiHealth()
+        if (active) setStatus(health.status === 'ok' ? 'connected' : 'offline')
       } catch {
         if (active) setStatus('offline')
       }
@@ -48,7 +48,7 @@ export default function BackendStatus() {
         className={status === 'checking' ? 'animate-spin' : ''}
       />
       <span className="hidden sm:inline">
-        {isConnected ? 'Backend connected' : status === 'offline' ? 'API offline' : 'Connecting'}
+        {isConnected ? 'API Online' : status === 'offline' ? 'API Offline' : 'Checking API'}
       </span>
     </div>
   )

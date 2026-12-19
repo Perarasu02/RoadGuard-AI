@@ -34,6 +34,11 @@ async function request(path, options = {}) {
   return response
 }
 
+export async function getApiHealth() {
+  const response = await request('/api/health')
+  return response.json()
+}
+
 export async function getHistoryPage(limit = 100, offset = 0) {
   const response = await request(`/api/history?limit=${limit}&offset=${offset}`)
   const page = await response.json()
